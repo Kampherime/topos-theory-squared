@@ -1,0 +1,75 @@
+\subsection{Associated Sheaf Functor}
+
+Let $\C$ be a small category, and $J$ its topology. $\text(Sh)(\C, J)$ denotes
+the full subcategory of $\PshC$. We want to prove the following lemma
+about the inclusion of $\text(Sh)(\C, J)$ into $\PshC$:
+
+\textbf{Theorem:} The inclusion functor $i : \text(Sh)(\C, J) \to \PshC$ has a
+left adjoint
+\[
+  a : \PshC \to \text(Sh)(\C, J)
+\]
+called the associated sheaf functor. This functor commutes with finite
+limits.
+
+Let $P$ be a presheaf. We construct a sheaf out of this presheaf in
+two steps, the first, denoted $P^+$, is called a separated presheaf.
+
+A presheaf $P$ is separated if any matching family can have at most
+one amalgamation. In other words, $P$ is separated iff for any $x y
+\in P(C)$, and any cover $S \in J(C)$, $x \cdot f = y \cdot f$ for all
+$f \in S$ implies $x = y$.
+
+We apply this $+$ construction twice to $P$, getting $(P^+)^+$, which
+we define as $a(P)$.
+
+Given an arbitrary presheaf $P$, we want to try to define a way to
+amalgamate matching families. For this, a colimit is a natural choice.
+Thus, we try the following definition:
+\[
+  P^+ = \Colim{R \in J(C)} \text{Match}(R, P)
+\]
+where $\text{Match}(R, P)$ denotes the set of matching families for the
+cover $R$ of $C$. Thus, an element of $P^+(C)$ is an equivalence class
+of matching families $\mathbf{x} = \{ x_f \mid f : D \to C \in R$, with
+$x_f \in P(D)$ and $x_f \cdot k = x_{fk}$.
+
+This $P^+$ has the structure of a presheaf where the restriction map
+$P^+(C) \to P^+(C')$ is given by $x_f \mapsto x_{hf'}$ where $f' \in h^*R$
+
+Each map of presheaves induces a map of separated presheaves, and there
+is a canonical way to get from $P \to P^+$, denoted $\eta$. This
+$\eta$ is defined for each $x \in P(C)$ as the equivalence class of the
+following matching family:
+\[
+  \eta_C(x) = \{ x \cdot f \mid f \in t_C \}
+\]
+
+Some additional lemmas to help us reason about this construction:
+
+\textbf{Lemma} A presheaf P is separated iff $\eta : P \to P^+$ is a mono.
+A presheaf $P$ is a sheaf iff $\eta : P \to P^+$ is an iso.
+
+\textbf{Lemma} If $\F$ is a sheaf and $P$ is a presheaf, then any map
+$\phi : P \to \F$ of presheaves factors uniquely through $\eta$ in
+the following way:
+\begin{center}
+  \begin{tikzcd}
+    P  \arrow[r, "\eta"] \arrow[dr, "\phi"]
+    & P^+ \arrow[d, dashed] 
+    \\ & F
+  \end{tikzcd}
+\end{center}
+
+Where the dashed arrow represents a morphism $\phi^{~}$, which is defined
+in the text TK
+
+\textbf{Lemma} For any presheaf $P$, $P^+$ is a separated presheaf.
+
+\textbf{Lemma} If $P$ is a separated presheaf, then $P^+$ is a sheaf.
+
+\textbf{Corollary} The composite $a \circ i : \text{Sh}(\C, J) \to
+\text{Sh}(\C, J)$ is naturally isomorphic to the identity functor.
+
+
+

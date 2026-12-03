@@ -1,0 +1,69 @@
+\textbf{Exercise 2.1:} Prove that a sieve $S$ on $U$ in the category
+$\cc{O}(X)$ is principal iff the corresponding subfunctor $S \subset
+1_U \simeq \Hom{-,U}$ is a sheaf.
+
+\begin{proof}
+  $(\implies)$ Assume that $S$ is principal. Then $S$ is determined by some
+  $V_0 \subset U$. Let $Y$ be a cover of $U$. (i.e., $\bigcup_i Y_i = U$). We
+  want to show that
+  \begin{center}
+    \begin{tikzcd}
+      SY \arrow[r, "e"] 
+      & \prod_i SY_i \arrow[r, shift left=.75ex, "p"]
+                     \arrow[r, shift right=.75ex, "q"']
+      & \prod_{i, j} S(Y_i \cap Y_j)
+    \end{tikzcd}
+  \end{center}
+  is an equalizer diagram.
+
+  We either have that $Y_i \subset V_0$ for all $Y_i$, and thus
+  $\prod_i SY_i$ and $\prod_{i, j} S(Y_i \cap Y_j)$ are nonempty sets
+  (and thus singletons), or that $Y_i \not\subset V_0$ for some $Y_i$,
+  and $\prod_i SY_i = \emptyset$ and $\prod_{i, j} S(Y_i \cap Y_j) =
+  \emptyset$. Thus we either have that
+  \begin{center}
+    \begin{tikzcd}
+      SY \arrow[r, "e"] 
+      & \emptyset \arrow[r, shift left=.75ex, "p"]
+                     \arrow[r, shift right=.75ex, "q"']
+      & \emptyset 
+    \end{tikzcd}
+  \end{center}
+  is an equalizer diagram, or that
+  \begin{center}
+    \begin{tikzcd}
+      SY \arrow[r, "e"] 
+      & \{*\} \arrow[r, shift left=.75ex, "p"]
+                     \arrow[r, shift right=.75ex, "q"']
+      & \{*\} 
+    \end{tikzcd}
+  \end{center}
+  is an equalizer diagram, since $\bigcup_i Y_i \subset V_0 \iff
+  Y \subset V_0$.
+
+  $(\impliedby)$ Let $S$ be a sheaf. Consider $Y = \bigcup Y_i$, where
+  $SY_i \neq \emptyset$. We have that
+  \begin{center}
+    \begin{tikzcd}
+      SY \arrow[r, "e"] 
+      & \prod_i SY_i \arrow[r, shift left=.75ex, "p"]
+                     \arrow[r, shift right=.75ex, "q"']
+      & \prod_{i, j} S(Y_i \cap Y_j)
+    \end{tikzcd}
+  \end{center}
+  is an equalizer diagram, where both $SY_i \neq \emptyset$ (by
+  definition) and $S(Y_i \cap Y_j) \neq \emptyset$ (by the gluing
+  property of sheaves).
+
+  We then have the following diagram as an equalizer,
+  \begin{center}
+    \begin{tikzcd}
+      SY \arrow[r, "e"] 
+      & \{*\} \arrow[r, shift left=.75ex, "p"]
+                     \arrow[r, shift right=.75ex, "q"']
+      & \{*\} 
+    \end{tikzcd}
+  \end{center}
+  which implies that $SV = \{*\}$. Thus, $Y \subset U$, and for any
+  $W$, $SW = \{*\}$ if $W \subset V$, so $S$ is principal.
+\end{proof}

@@ -1,0 +1,30 @@
+\textbf{Exercise 3.2:} As alternative properties for a Grothendieck
+topology, consider:
+
+iii*) (Weak transitivity) If $S \in J(C)$ and $T \subset S$ is any
+sieve on $C$ such that $T$ covers all arrows in $S$, then $T \in J(C)$.
+
+iv) (Intersection) If $S$ and $T$ are sieves on $C$, then $S \cap T \in
+J(C)$ iff $S \in J(C)$ and $T \in J(C)$.
+
+v) (Inclusion). If $S \subset T$ are sieves on $C$, then $S \in J(C)$
+implies $T \in J(C)$.
+
+Show that the axioms of a Grothendieck topology may be taken to be
+i), ii) of the original definition together with iii*) and iv), or
+i), ii), iii*) and v).
+
+\begin{proof}
+    (iii*, iv) Let $S \in J(C)$ for $c \in \cc{C}$, and let $R$ be any sieve on
+    $C$ such that $R$ covers all arrows of $S$. Since $S$ trivially
+    covers all arrows in $S$, $R \cap S$ covers all arrows in $S$.
+    Thus, by iii*), since $R \cap S \subset S$, $R \cap S \in J(C)$,
+    which by iv) implies that $R \in J(C)$.
+
+    (iii*, v) Let $S \in J(C)$ and let $R$ be any sieve on $C$ such
+    that $R$ covers all arrows of $S$. Both $R$ and $S$ cover all
+    arrows of $S$, and thus $R \cap S$ covers all arrows of $S$.
+    Since $R \cap S \subset S$, by iii*), $R \cap S \in J(C)$. Since
+    $R \cap S \in J(C)$ and $R \cap S \subset R$, by $v$, $R \cap S
+    \in J(C) \implies R \in J(C)$.
+\end{proof}

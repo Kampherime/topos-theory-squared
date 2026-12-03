@@ -1,0 +1,80 @@
+\subsection{Sieves}
+
+Fix a category $\cc{C}$.
+
+A sieve S on an object $C \in \cc{C}$ is a collection of morphisms with codomain
+$C$ such that for any morphism $f : X \to C \in S$, and any other
+morphism $g : Y \to X$, $g \circ f \in S$. In other words, the sieve
+is closed under precomposition.
+
+Alternatively, for any object $C$, we can look at the homset
+$\homset{\cc C}{-}{C}$, which is the object of a presheaf $y(C) = \homset{\cc C}{-}{C}$,
+called the representable presheaf at $y(C)$. A sieve is alternatively
+a subset of the representable presheaf. Two important notions come
+from this definition.
+
+\begin{definition}
+  A sieve $S$ on $C$ is \textit{principal} when the corresponding
+  subfunctor $S$ of $y(C)$ is a subsheaf.
+\end{definition}
+
+\begin{definition}
+  A sieve $S$ on a topological space $X$ is \textit{covering}, or a
+  covering sieve for $U \subset X$ when $U = \displaystyle \cup_i S_i$.
+\end{definition}
+
+When defining sheaves, we can replace the notion of a topological covering
+with that of a covering sieve. Right now, our notion of a covering
+sieve is defined merely in terms of topological spaces, but in future
+chapters, this will be generalized.
+
+\begin{definition}
+  A presheaf $P$ on a topological space $X$ is a sheaf iff for every
+  open set $U$ of $X$ and every covering sieve $S$ on $U$, the
+  inclusion $i_S : S \to y(U)$ of functors induces an isomorphism
+  \[
+    \homset{\cc{O}(X)}{yU}{P} \simeq \homset{\cc{O}(X)}{S}{P}
+  \]
+\end{definition}
+
+With this definition, we can categorize both sheaves and presheaves
+entirely in terms of objects in the category of presheaves. The
+category of sheaves $\text{Sh}(X)$ includes in the category of
+presheaves $\PshO$. This inclusion functor has a left adjoint, which
+implies:
+
+\textbf{Proposition:} For any topological space $X$ the category
+$\text{Sh}(X)$ has all small limits, and the inclusion of sheaves
+into presheaves preserves these limits.
+
+We also have that a subobject of a sheaf $\F$ in the category
+$\text{Sh}(X)$ is isomorphic to a subobject of $\F$, for which the
+proof is very straightforward.
+
+Let the given subobject be represented by a monic map $m : \cc{H} \to \F$
+in $\text{Sh}(X)$. The map $m$ is monic iff it fits into the following
+pullback square:
+\begin{center}
+  \begin{tikzcd}
+    \cc{H} \arrow[r, "1"] \arrow [d, "1"] &
+    \cc{H} \arrow[d, "m"] \\
+    \cc{H} \arrow[r, "m"] &
+    \F
+  \end{tikzcd}
+\end{center}
+
+By the above proposition, this square is a pullback in $\PshO$.
+Pullbacks in $\PshO$ are computed pointwise, so $m$ is pointwise monic.
+Hence, each $\cc{H}(U)$ is isomorphic to a subset $\cc{S}(U)$ of $\F (U)$,
+so $\cc{H}$ is isomorphic to the subfunctor $\cc{S}$ of $\F$.
+
+We end this section with the following comment:
+
+\textbf{Proposition:} For any topological space $X$, there is an
+isomorphism $\cc{O}(X) \simeq \text{Sub}_{\text{Sh}(X)}(1))$ of posets.
+Here, $1$ is the constant sheaf $\homset{\cc{O}(X)}{-}{X}$.
+
+Through this result, we can state that the category of sheaves can
+recover the poset of open subsets on a topological space. That is
+to say, the category of sheaves of sets on a space $X$ determines
+the topology of $X$.

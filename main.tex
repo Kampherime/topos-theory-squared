@@ -1,0 +1,60 @@
+\documentclass[titlepage]{article}
+
+\title{Sheaves and Things} 
+\author{Katherine McCarthy}
+
+% \renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{amsmath, amsthm}
+% \usepackage{cleveref}
+\usepackage[hidelinks]{hyperref}
+% \usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{kpfonts}
+\usepackage{tikz-cd}
+\usepackage{unicode-math}
+
+\unimathsetup{math-style=upright}
+\setmathfont{Euler Math}
+\setmathfont[range={"2130}]{Latin Modern Math} % for the funny E i like :)
+\setmathfont[range={"2131}]{Latin Modern Math} % for the funny F i like :3
+
+\input{macros}
+
+% \setcounter{chapter}{2}
+
+\begin{document}
+
+\maketitle{}
+\tableofcontents
+
+% \section{Introduction}
+% \section{Preliminaries}
+% \section{Sheaves and Sieves}
+%   \subsection{Sheaves}
+%   \subsection{Sieves}
+% \section{Grothendieck Topologies}
+%   \subsection{Introduction to Grothendieck Topologies}
+%   \subsection{Generalized Sheaves}
+%   \subsection{Associated Sheaf Functor}
+% \subsection{Category of Sheaves}
+
+\include{Chapters/intro}
+\include{Chapters/prelim}
+\include{Chapters/ch2-intro}
+\include{Chapters/sheaves}
+\include{Chapters/sieves}
+\include{Chapters/ch3-intro}
+\include{Chapters/groth-top}
+\include{Chapters/gen-sheaves}
+\include{Chapters/assoc}
+\include{Chapters/sheaf-cat}
+
+\include{Exercises/ex2.1}
+\include{Exercises/ex3.1}
+\include{Exercises/ex3.2}
+\include{Exercises/ex3.6}
+
+\end{document}
+
+

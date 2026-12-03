@@ -1,0 +1,48 @@
+\subsection{Preliminaries}
+
+First, the definition of a topological space:
+
+\begin{definition}
+    A \textit{topological space} $(X, \tau)$ is a pair where $X$ is a
+    set and $\tau$, the topolgy on $X$, is a collection of subsets,
+    called the \textit{open sets} of $X$, satisfying the following
+    three properties:
+
+    \begin{enumerate}
+        \item $X$, $\emptyset \in \tau$,
+        \item Any union of open sets is an open set,
+        \item Any finite intersection of open sets is an open set.
+    \end{enumerate}
+\end{definition}
+
+We oftentimes refer to a topological space $(X, \tau)$ simply as $X$
+unless the distinction would cause undue ambiguity.
+
+Next, a continuous map between topological spaces:
+
+\begin{definition}
+    A \textit{continuous map}, or \textit{continuous function} between
+    topological spaces $X, Y$ is a function $f : X \to Y$ such that
+    if $W \subseteq X$ is an open set, then $f^{-1}(W)$ is open as
+    well.
+\end{definition}
+
+Next, the definition of a basis:
+
+\textbf{TK}
+
+Finally, a covering:
+
+\begin{definition}
+    A \textit{covering} of a topological space $X$ is a family
+    of subsets $U = \{U_i \mid U_i \subseteq X, i \in I\}$ such that
+    \[
+        \bigcup_{i \in I} U_i = X
+    \]
+\end{definition}
+
+One possible intuitive image of a covering is that of a ``pancake
+stack''.Thinking of a set $X$ as a plate, a covering of $X$ is a
+collection of pancakes that cover the plate exactly. The ``covering''
+part arises from having at least one pancake being ``on top of'' all
+of the points of the plate.

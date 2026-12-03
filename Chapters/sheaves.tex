@@ -1,0 +1,140 @@
+% This is a text referencing a definition: \cref{def:test}
+
+% \begin{definition}\label{def:test}
+%      This is a definition!
+%    \end{definition}
+
+\setcounter{section}{2}
+
+\subsection{Sheaves}
+
+% This section starts by giving the definition of a sheaf, which we
+% provide examples of after and show how each one is an instance of
+% a sheaf. By doing so, we hope to build intuition for the definition
+% of a sheaf, and motivate their construction as a mathematical object
+% that can appear in a variety of different subject areas.
+
+% MOVE ALL OF THIS TO PRELIM
+
+% This section starts by giving a brief review of topological spaces
+% continuous maps, bases, and coverings.
+% Then, we provide examples of sheaves in different
+% areas of mathematics. We do not generically define a sheaf, instead
+% choosing to define a sheaf on topological spaces, and the general
+% definition of a sheaf will be seen in 3.2(?). %cref
+% We conclude this section by giving some basic properties of sheaves
+% that will be useful for future sections.
+
+% Now we can give the definition of a sheaf in the context of topological 
+% spaces.
+
+Continuity of functions in mathematics is typically defined globally
+(i.e., $f$ is continuous), or locally ($f$ is continuous from $(0,
+\infty)$). However, if we know a function $f$ is continuous on
+all intervals, then we can conclude that $f$ is continuous globally.
+Additionally, if $f$ is continuous globally, we know that $f$ is
+continuous on an interval. (fix)
+
+Let $X$ be a topological space and let $U$ be an open set of $X$. Let
+$f : U \to \Reals$ be a continuous map. The statements of the previous
+paragraph can be formalized as follows:
+
+\begin{itemize}
+    \item If $f$ is continuous and $V$ is an open subset of $X$ such
+      that $V \subseteq U$, then $\restr{f}{V} : V \to \Reals$ is
+      continuous as well, where $\restr f V$ is the restriction of
+      $f$ to $V$.
+    \item If $U$ is covered by a family of open sets $\{U_i\}_{\i \in I}$,
+      and we have continuous functions $f_i : U_i \to \Reals$ for all
+      $i \in I$, then there is at most one continous function $f :
+      U \to \Reals$ with restrictions $\restr{f}{U_i} : U_i \to \Reals$
+      for all $i \in I$. This $f$ exists iff all of the continuous
+      functions $f_i$ ``agree on overlaps'' $U_i \cap U_j$ for $i, j \in I$
+      (i.e $f_i(x) = f_j(x)$ for all $x \in (U_i \cap U_j)$ and all
+      $i, j \in I$).
+\end{itemize}
+
+One can see a topological space $X$ as a category $\cc{O}(X)$, where
+the objects are the open sets of $X$, and a morphism of two open sets 
+$U \subseteq X \to V \subseteq X$ is inclusion. Composition is given
+by the transitivity of inclusion, and identity is the property that
+$U \subseteq U$ for any open set $U$.
+
+Restriction on subsets is a contravariant operation. That is to say,
+for a subset $V \subset U$, a restriction takes a function from domain
+$U$ to domain $V$. If we denote the set of all continuous functions
+with domain $U$ as $CU$, then we get a functor $\F : \cc{O}(X) \to \Set$,
+which maps $U \mapsto CU$ and $\{V \subset U\} \mapsto \{CU \to CV\}$
+via $f \mapsto \restr{f}{V}$. A sheaf is such a presheaf that respects
+the ``gluing'' property, i.e., that overlapping subsets agree:
+
+\begin{definition}
+  A \textit{sheaf} of sets $\F$ on a topological space $X$ is a
+  presheaf $\F : \cc{O}(X)^{op} \to \Set$ such that each open covering $U =
+  \bigcup_i U_i,\, i \in I$ of an open set $U \subseteq X$ yields an
+  equalizer diagram:
+
+  \begin{center}
+    \begin{tikzcd}
+      \F(U) \arrow[r, dashed, "e"]
+      & \displaystyle \prod_i \F(U_i)
+      \arrow[r, yshift=-2pt, "q"']
+      \arrow[r, yshift=2pt, "p"]
+      & \displaystyle \prod_{i, j} \F(U_i \cap U_j)
+      
+    \end{tikzcd}
+  \end{center}
+
+  where for $t \in \F(U)$, $e(t) = \{\restr{t}{U_i} \mid i \in I\}$ and
+  for a family $t_i \in \F(U_i)$, $p(\{t_i\}) = \{ \restr{t_i}{(U_i \cap U_j)}\}$,
+  and $q(\{t_j\}) = \{ \restr{t_j}{(U_i \cap U_j)}\}$.
+\end{definition}
+
+We will denote the category of sheaves on $X$ as $\text{Sh}(X)$, where
+morphisms are natural transformations between functors. This category
+is a full subcategory of the category of presheaves on $X$. There
+is an inbetween for a sheaf and presheaf as well, called a separated
+presheaf, where the map $e$ in the above diagram is an injection, but
+the entire diagram is not necessarily an equalizer.
+
+We may also define a subsheaf, which is defined as a subfunctor of a
+sheaf that is itself a sheaf. They have the following useful locality
+property:
+
+\textbf{Proposition:} If $\F$ is a sheaf on $X$, then a subfunctor
+$\cc{S} \subset \F$ is a subsheaf iff for every open set $U$ and every
+element $f \in \F U$, and every open covering $U = \cup U_i$, one has
+$f \in \cc{S} U$ iff $\restr{f}{U_i} \in \cc{S} U_i$ for all $i$.
+
+The proof of this property is a simple diagram chace:
+
+\begin{center}
+  \begin{tikzcd}
+    \cc{S}U \arrow[d, hook] \arrow[r]
+    & \displaystyle \prod_i \cc{S}U_i 
+      \arrow[r, yshift=-2pt]
+      \arrow[r, yshift=2pt]
+      \arrow[d, hook]
+    & \displaystyle \prod_{i,j} \cc{S}(U_i \cap U_j)
+      \arrow[d, hook]
+      \\
+    \F U \arrow[r]
+    & \displaystyle \prod_i \F U_i 
+      \arrow[r, yshift=-2pt]
+      \arrow[r, yshift=2pt]
+    & \displaystyle \prod_{i,j} \F (U_i \cap U_j)
+  \end{tikzcd}
+\end{center}
+
+Where the bottom row is an equalizer, and the middle morphisms are monic.
+The proposition states that the leftmost square is a pullback, from which
+it follows that the top row is an equalizer as well.
+
+
+If we have $f : X \to Y$ as a continuous map between topological spaces,
+Then each sheaf $\F$ yields a new sheaf $f_*\F$ defined on objects
+by $(f_*\F)V = \F(f^{-1} V)$ for $V \subset Y$ open. I.e., $f_*\F$ is
+the composite functor $\cc{O}(Y)^{op} \overset{f^{-1}}{\to} \cc{O}(X)^{op}
+\overset{\F}{\to} \Set$. This sheaf is called the direct image of $\F$
+under $f$.
+

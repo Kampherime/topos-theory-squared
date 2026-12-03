@@ -1,0 +1,163 @@
+\subsection{Grothendieck Topologies}
+When we defined sheaves on a topological space $X$, everything
+described in terms of open coverings $U = \bigcup_i U_i$ and restrictions.
+
+
+
+Now for the pullback. Given a sieve $S$ on $C$ and a morphism $h : D \to
+C$, define the sieve on $D$
+\[
+  h^*(S) = \{g \mid \operatorname{cod} g = D,\ h \circ g \in S\}.
+\]
+This is the pullback of the subfunctor $S \subseteq \mathrm{Hom}(-,C)$
+along the map $h \circ - \,$:
+
+\begin{center}
+  \begin{tikzcd}
+    h^*(S) \arrow[r] \arrow[d, hook]
+    & S \arrow[d, hook] \\
+    \mathrm{Hom}(-, D) \arrow[r, "h \circ -"']
+    & \mathrm{Hom}(-, C)
+  \end{tikzcd}
+\end{center}
+
+\begin{definition}
+  A \textit{Grothendieck topology} $J$ on a category $\cc{C}$ assigns to
+  each object $C$ a collection $J(C)$ of sieves on $C$, called
+  \textit{covering sieves}, such that
+  \begin{enumerate}
+    \item (i) the maximal sieve $t_C = \{f \mid \operatorname{cod} f = C\}$ is in $J(C)$;
+    \item (ii) (stability) if $S \in J(C)$ and $h : D \to C$, then
+      $h^*(S) \in J(D)$;
+    \item (iii) (transitivity) if $S \in J(C)$ and $R$ is any sieve on
+      $C$ such that $h^*(R) \in J(D)$ for all $h : D \to C$ in $S$, then
+      $R \in J(C)$.
+  \end{enumerate}
+\end{definition}
+
+For $\cc{O}(X)$ these say: (i) $U$ covers itself, (ii) covers restrict
+to smaller open sets, and (iii) and covers of covers are covers.
+
+% \textbf{Proposition:} Let $J$ be a Grothendieck topology. Then
+% \begin{enumerate}
+%   \item[(a)] if $S \in J(C)$ and $S \subseteq R$ for a sieve $R$, then
+%     $R \in J(C)$;
+%   \item[(b)] if $S, R \in J(C)$, then $S \cap R \in J(C)$.
+% \end{enumerate}
+
+% For (a), if $h \in S$ then $h \in R$, so $h^*(R) = t_D \in J(D)$ and (iii)
+% gives $R \in J(C)$. For (b), if $h \in S$ then $h^*(S \cap R) = t_D \cap
+% h^*(R) = h^*(R) \in J(D)$ by (ii), so (iii) gives $S \cap R \in J(C)$.
+
+% There are some variations of the axioms. Axiom (iii) is also called
+% \textit{local character}. Assuming (i), axiom (iii) is equivalent to (a)
+% together with
+
+We have the following variation for the third axiom:
+
+\begin{enumerate}
+  \item(iii') if $S \in J(C)$ and $R_f \in J(\operatorname{dom} f)$ for
+    each $f \in S$, then the sieve $\{f \circ g \mid f \in S,\, g \in R_f\}$
+    is in $J(C)$.
+  \end{enumerate}
+  
+A category equipped with a Grothendieck topology is called a
+\textit{site}.
+
+A sieve $S$ on $C$ covers an arrow $f : D \to C$ if $f^*(S)$ covers
+$D$. So we can rephrase the axioms of a Grothendieck topology in
+``arrow form''.
+
+\begin{definition}
+  \begin{enumerate}
+    
+    \item (i) if $S$ is a sieve on $C$ and $f \in S$ then $S$ covers $f$
+    \item (ii) (stability) if $S$ covers an arrow $f : D \to C$ it also
+      covers $f \circ g$ for any $g : E \to D$.
+    \item (iii) (transitivity) if $S$ covers an arrow $f : D \to C$ and
+      $R$ is a sieve on $C$ which covers all arrows of $S$ then $R$
+      covers $f$.
+  \end{enumerate}
+\end{definition}
+
+These two conditions are equivalent, and imply each other.
+
+We also can derive the following two axioms from the ones previously
+stated:
+
+  \begin{enumerate}
+    \item (iv) If $R, S \in J(C)$, then $R \cap S \in J(C)$
+    \item (iv') If $R$ and $S$ both cover $g : D \to C$ then $R \cap S$
+      covers $g$.
+  \end{enumerate}
+
+The usual notion of cover for a topological space satisfies the axioms
+for a Grothendieck topology (as is shown in exercise 3.1). This makes
+sense, since the notion of a Grothendieck topology seeks to generalize
+the previously understood notion of a covering to arbitrary categories.
+
+The usual notion of a cover as a family does not directly define
+a sieve however, but it does generate one. That sieve being the
+collection of all open $V \subseteq U$ with $V \subseteq U_i$ for some
+$i$. It is more convenient to define a Grothendieck topology in many
+cases in a general context for a category with pullbacks. We will call
+this a basis for a Grothendieck topology.
+
+\begin{definition}
+  Let $\cc{C}$ be a category with pullbacks. A \textit{basis}
+  $K$ for a Grothendieck topology is a function $K$ which assigns to
+  each object $C$ a collection $K(C)$ consisting of families of
+  morphisms with codomain $C$, such that
+  \textit{covering families}, such that
+  \begin{enumerate}
+    \item(i) if $f : C' \to C$ is an isomorphism, then $\{f\} \in K(C)$;
+    \item(ii) if $\{f_i : C_i \to C\} \in K(C)$ then
+      the family of pullbacks $\{\pi_2 : C_i \times_C D \to D\}$ is in
+      $K(D)$;
+    \item(iii) if $\{f_i : C_i \to C\} \in K(C)$ and for each $i$ one 
+      has a family $\{g_{ij} : D_{ij} \to C_i\} \in K(C_i)$, then the family of
+      composites $\{f_i \circ g_{ij} : D_{ij} \to C\}_{i,j}$ is in $K(C)$.
+  \end{enumerate}
+\end{definition}
+
+Now we look at some examples:
+
+\textbf{The trivial topology.} Let $J(C) = \{t_C\}$, so that only the
+maximal sieve covers. The axioms hold trivially, and this is the smallest
+Grothendieck topology on $\cc{C}$. (Looking ahead, every presheaf will be
+a sheaf for it.) 
+
+\textbf{The dense topology.} If $P$ is a poset and if $p \in P$, a
+subset $D \subseteq \{q \in P \mid q \leq p \}$ is said to be dense
+below $p$ if for any $r \leq p$ there is a $q \leq r$ with $q \in D$.
+
+The dense sieves form a topology $J$ on $P$ by
+\[
+  J(p) = \{D \mid q \leq p \text{ for all } q \in D, \text{ and } D
+  \text{ is a sieve dense below } p \}
+\]
+This can be defined for an arbitrary category via:
+\[
+  S \in J(C) \iff \text{for every } f : D \to C \text{ there is } g : E
+  \to D \text{ with } f \circ g \in S.
+\]
+\textbf{The atomic topology.} Let $\cc{C}$ be a category and define $J$
+by
+\[
+  S \in J(C) \text{ iff the sieve } S \text{ is nonempty }
+\]
+
+For $J$ to satisfy the axioms of a Grothendieck topology we must
+assume that for any two morphisms with a common codomain we have
+a commutative square:
+\begin{center}
+  \begin{tikzcd}
+    . \arrow[r, dashed] \arrow[d, dashed] &
+    D \arrow[d, "f"] \\
+    E \arrow[r, "g"] &
+    C
+  \end{tikzcd}
+\end{center}
+
+This condition is much weaker than the existence of pullbacks,
+yet still defines a topology on $\cc{C}$.

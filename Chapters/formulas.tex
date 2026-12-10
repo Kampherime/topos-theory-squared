@@ -1,0 +1,82 @@
+\subsection{First order Logic}
+
+We build first order formulas from conjunction, disjunction,
+implication, and existential/universal quantification. An example
+of such an axiom is the following ring axiom:
+\[
+  \forall x, y \in \mathbb{R} (x + y = 1 \to \exists z (x \cdot z = 1)
+    \lor \exists z (y \cdot z = 1))
+\]
+which states that the ring is local.
+
+We can show how first order formulas are interpreted in an arbitrary
+topos. An interpretation $M$ is a rule which assigns to each geometric
+formula $\phi$ an object in $\E$ denoted $\{ x \mid \phi (x) \}$
+
+An axiom of the form $\forall x (\phi (x) \to \psi (x))$ is true if
+$\{ x \mid \phi (x) \} \subseteq \{ x \mid \psi (x) \}$
+
+First order theories (which we will call $L$) are created out of sorts,
+relation symbols, functions, and constants. For relations and functions,
+we write $R \subseteq X \times Y$ and $f : X_1 \times \dots \times X_n \to Y$
+for the sorts of the arguments and the sort of the output. A constant
+$c \in X$ is a function of type $c : 1 \to X$. We call the ``elements''
+of a sort terms. We also call relations $R(x_1, \ldots, x_n)$, equality
+between terms $t = t'$ of the same sort, and $\top$ and $\bot$ atomic
+formulas.
+
+Atomic formulas give rise to new atomic formulas through $\lor$ $\land$
+$\implies$ and $\neg$, as well as $\forall$ and $\exists$.
+
+An \textit{interpretation} of a first order language $L$ is a function
+$M$ which assigns to each sort $X$ a set $X^M$, to each relation $R
+\subseteq X_1 \times \dots \times X_n$ a subset $R^M$ of the cartesian
+product, to each function symbol $f : X_1 \times \dots \times X_n \to Y$
+a function $f^M : X_1^M \times \dots \times X_n^M \to Y^M$, and to each
+constant $c : 1 \to M$ an element $c^M \in X^M$.
+
+Terms of sort $Y$ with free variables $x_1, \ldots, x_n$ are assigned
+functions from $X_1^M \times \dots \times X_n^M \to Y^M$, and formulas
+are assigned subsets as the above notation would suggest.
+
+A formula is said to be valid if $\{ (x_1, \ldots, x_n) \mid \phi =
+X_1^M \times \dots \times X_n^M$.
+
+A theory $T$ of $L$ is merely a set of axioms for $L$. A
+model is an interpretation of $T$ such that all axioms hold.
+
+AB group example:
+
+A homomorphism $H : M \to M'$ between two interpretations of $L$ in
+$\Set$ is given by functions $H_X : X^M \to X^{M'}$ such that for
+every relation symbol we have the following commutative diagram:
+
+\begin{center}
+  \begin{tikzcd}
+    R^M \arrow[r, hook]
+    \arrow[d, dashed]
+    & X_1^M \times \dots \times X_n^M \arrow[d, "H_{x_1} \times \dots \times H_{x_n}"]
+    \\
+    R^{M'} \arrow[r, hook]
+    & X_1^{M'} \times \dots \times X_n^{M'}
+  \end{tikzcd}
+\end{center}
+
+For every function we have the following commutative diagram:
+
+\begin{center}
+  \begin{tikzcd}
+    & X_1^M \times \dots \times X_n^M \arrow[r, "f^M"] \arrow[d, "H_{x_1} \times \dots \times H_{x_n}"'] & Y^M \arrow[d, "H_Y"] \\ 
+    & X_1^{M'} \times \dots \times X_n^{M'} \arrow[r, "f^{M'}"] &
+    Y^{M'}
+  \end{tikzcd}
+\end{center}
+
+And for every constant we have the following diagram:
+
+\begin{center}
+  \begin{tikzcd}
+    1 \arrow[r, "c^M"] \arrow[d, "eq"] & X^M \arrow[d, "H_x"]
+    \\ 1 \arrow[r, "c^{M'}"] & X^{M'}
+  \end{tikzcd}
+\end{center}

@@ -1,0 +1,206 @@
+\subsection{Category of Definable Objects}
+
+Functions in an arbitrary topos can be represented by their graphs in the
+familiar way. A graph of $f : X \to Y$ is a subset of $X \times Y$ consisting
+of all pairs $(x, f(x))$ for $x \in X$. For a topos $\E$, given a morphism
+$s : A \to B$ we represent its graph by the mono $(1,s) : A \to A \times B$.
+
+Diagram Diagram
+
+Now we fix a geometric theory $T$. We seek to define a category $\text{Def}(M)$
+for any model $M$ of $T$ in $\E$, which represents the objects definable by
+geometric formulas. For every finite list of sorts
+$X = X_1 \times \dots \times X_n$, we have an object $X^M = X_1^M \times
+\dots \times X_n^M$ in $\E$.
+
+An object in $\text{Def}(M)$ is a pair $(A,X)$ where $X$ is a list of
+sorts as above and $A \rightarrowtail X$ is a subobject of $X$ defined
+by $A = \{x \mid \phi(x) \}^M$. If such a subobject $A$ of $X$ exists,
+then we call $A$ a definable subobject of $X$.
+
+We use graphs to describe the definable arrows between two definable
+objects $(A,X)$ and $(B,Y)$ where $X$ is as above and $Y_1, \ldots, Y_m$
+is another list of sorts. An arrow $(s, X, Y) : (A, X) \to (B, Y)$ or
+$s : (A , X) \to (B, Y)$ is an arrow $s : A \to B$ in $\E$ such that
+its graph $S \subseteq A \times B$ is a subobject of $X^M \times Y^M$.
+
+That is to say we have the following
+\[
+  S = \{(x, y) \mid \sigma(x, y)\}^M
+\]
+
+The identity for this category is the arrow $(1, X, X) : (A, X) \to (A, X)$,
+with its graph being the diagonal $\Delta_A$. The composite of two arrows
+$\sigma : (A , X) \to (B , Y)$ and $\tau (B , Y) \to (C, Z)$ is the
+arrow $(t \circ s, X, Z) : (A , X) \to (C, Z)$ given by the composite
+in $\E$. We want the graphs to agree, so we consider the composition
+by the definition
+\[
+  \exists y (\sigma(x, y) \and \tau(y, z))
+\]
+
+We introduce the definable subobject $R = \{(x, y, z) \mid \sigma(x, y)
+\land \tau (y, z)\}$. We have that $R = (S \times Z^M) \land (X \times T^M)$
+where $T = \{(y, z) \mid \tau(y,z)\}^M$. This is defining $R$ as the
+pullback
+
+\begin{equation}
+  \begin{tikzcd}
+    R \arrow[r, hook] \arrow[d, hook]
+    & X^{(M)} \times T \arrow[d, hook] \\
+    S \times Z^{(M)} \arrow[r, hook]
+    & X^{(M)} \times Y^{(M)} \times Z^{(M)}
+  \end{tikzcd}
+\end{equation}
+Or more explicitly,
+
+\begin{equation}
+  \begin{tikzcd}
+    R' \arrow[r, hook] \arrow[d, hook] \arrow[dr, phantom, "\text{p.b.}"]
+    & A \times T \arrow[r, hook] \arrow[d, hook]
+    & X^{(M)} \times T \arrow[d, hook] \\
+    S \times C \arrow[r, hook] \arrow[d, hook]
+    & A \times B \times C \arrow[r, hook] \arrow[d, hook]
+    & X^{(M)} \times B \times C \arrow[d, hook] \\
+    S \times Z^{(M)} \arrow[r, hook]
+    & A \times B \times Z^{(M)} \arrow[r, hook]
+    & X^{(M)} \times Y^{(M)} \times Z^{(M)}
+  \end{tikzcd}
+\end{equation}
+
+Through an argument presented in the book and will be included here
+after asking a question about it, we get that composition is definable
+and associative.
+
+Note that for every object in $\text{Def}(M)$, we have the lists of
+sorts explicitly. This differs from formulas in the language where
+the subobject $A$ must exist but isn't uniquely given.
+
+We can define a forgetful functor from $\text{Def}(M) \to \E$ by picking
+out a monomorphism from the equivalence class of monomorphisms defining
+$(A \rightarrowtail X^M)$, and selecting that object as the value under
+the forgetful functor.
+
+\textbf{Lemma} For any model $M$ of a theory $T$ in a topos $\E$,
+$\text{Def}(M)$ has a terminal object preserved by the forgetful functor
+defined above.
+
+Proof sketch: The terminal object of $\E$ is the empty product of sorts,
+$X_1 \times \dots \times X_n$ where $n = 0$. We have that $\{\cdot \mid \top\}^M$
+is the terminal object $1$, and that $1$ is a definable subobject of $1$.
+We also have that for any object $B \rightarrowtail Y^M$, $B \to 1$ is
+a definable subobject. Thus, $(1, X)$ is the terminal object in $\text{Def}(M)$
+
+\textbf{Lemma} For any model $M$ of a theory $T$, the category $\text{Def}(M)$
+has pullbacks preserved by the forgetful functor $\text{Def}(M) \to \E$.
+
+Consider pullbacks for diagrams of the form
+
+\[
+  (A, X) \overset{s}{\to} (C,Z) \overset{t}{\leftarrow} (B, Y)
+\]
+
+Where $X, Y, Z$ are lists of sorts and $A, B, C$ are definable subobjects.
+Write $i : A \rightarrowtail X^M$ for the subobject $A$,
+$j : B \rightarrowtail Y^M$ for $B$, and $k : C \rightarrowtail Z^M$ for $C$.
+
+Claim the pullback of the above graph can be constructed as:
+\begin{center}
+  \begin{tikzcd}
+    (A \times_C B, (X, Y)) \arrow[r, "\pi_2"] \arrow[d, "\pi_1"]
+    & (B, Y) \arrow[d, "t"] \\
+    (A, X) \arrow[r, "s"]
+    & (C, Z)
+  \end{tikzcd}
+\end{center}
+Where $(X, Y) = (X_1,\ldots,X_n,Y_1,\ldots,Y_m)$ and $A \times_C B$ is
+the pullback of $s$ and $t$ in $\E$.
+
+We start by showing the above square is indeed a square in $\text{Def}(M)$.
+Consider the definable subobject $R = \{(x, y) \mid \exists z (\sigma (x,z)
+\land \tau(y,z))\}^M$. We want to show that $R = A \times_C B$.
+
+Since $\sigma(x,z)$ is the graph of $s$, we have that $\{(x,y,z) \mid \sigma(x,z)\}^M$ is the subobject $A \times Y^M \rightarrowtail X^M \times Z^M \times Y^M$.
+
+The subobject $\{(x, y, z) \mid \exists z (\sigma (x,z) \and \tau (y,z))\}^M$
+is displayed in the below pullback:
+% \begin{center}
+%   \begin{tikzcd}
+%     P \arrow[r, "(p,v)"] \arrow[d, "(u,q)"'] & X^M \times B
+%     \arrow[d, "(1 \times j, kt\pi_2)"] \\
+%     A \times Y^M \arrow[r, "(i \times 1, k s \pi_1)"]
+%     & X^M \times Y^M \times Z^M
+%   \end{tikzcd}
+% \end{center}
+since $X^M \times Z^M \times Y^M \simeq X^M \times Y^M \times Z^M$.
+
+Through a diagram argument TK we have that $P = R = A \times_C B$ and
+that the projections are well defined.
+
+We now show that the pullback diagram has the desired universal property
+for a pullback. Consider another object $(E, W)$ in $\text{Def}(M)$ such
+that we have the following diagram:
+% \begin{equation}
+%   \begin{tikzcd}
+%     & E \arrow[d, dashed, "\langle f, g \rangle"]
+%     \arrow[dd, bend right=60, "f"'] \arrow[rd, bend left, "g"] & \\
+%     & A \times_C B \arrow[r, "\pi_2"] \arrow[d, "\pi_1"']
+%     & B \arrow[d, "t"] \\
+%     & A \arrow[r, "s"'] & C
+%   \end{tikzcd}
+% \end{equation}
+
+TK
+
+By the earlier lemmas, the category $\text{Def}(M)$ inherits from $\E$ all
+finite limits, as well as the basis for a Grothendieck topology, where
+a cover is given by a finite epimorphic family. A family
+$\{ s_i : (A_i, X^i) \to (B,Y)\}_{i=1}^m$ is a cover of the object
+$(B,Y)$ when this family gives a finite epimorphic family under the
+forgetful functor on $\text{Def}(M)$.
+
+\textbf{Lemma:} The family $s_i$ of definable arrows is a cover of
+the object $(B,Y)$ for the described topology on $\text{Def}(M)$ iff
+the formula
+\[
+  \forall y (\phi(y) \to (\exists x^1 \sigma_1 (x^1, y) \lor \ldots \lor \exists
+  x^m \sigma_m(x^m,y)))
+\]
+ 
+
+Given a family of arrows $\{s_i : A_i \to B\}$ with codomain $B$ in $\E$,
+we want to construct an arrow $B \to E$ by matching arrows $A_i \to E$.
+When this is uniquely possible in the sense of the below diagram commuting:
+\begin{equation}
+  \begin{tikzcd}
+    A_i \times_B A_j \arrow[r] \arrow[d] & A_j \arrow[d, "s_j"]
+    \arrow[rdd, bend left, "f_j"] & \\
+    A_i \arrow[r, "s_i"'] \arrow[rrd, bend right, "f_i"']
+    & B \arrow[rd, dashed, "f"] & \\
+    & & E
+  \end{tikzcd}
+\end{equation}
+We call this family effective.
+
+\textbf{Lemma:} In a topos $\E$ any finite epimorphic family is effective.
+
+\textbf{Proof} The morphisms $s_i$ of the epimorphic family determine
+a single epi $\coprod_{i=1}^m : A_i \to B$ in $\E$. By theorem 7.2 in
+chapter IV (TK) we have the following diagram:
+\begin{equation}
+  \begin{tikzcd}
+    \displaystyle \coprod_{i=1}^{m} \coprod_{j=1}^{m} A_i \times_B A_j
+    \arrow[r, yshift=-2pt] \arrow[r, yshift=2pt]
+    & \displaystyle \coprod_{i=1}^{m} A_i \arrow[r, two heads, "s"]
+    & B
+  \end{tikzcd}
+\end{equation}
+We have that $g : \coprod A_i \to E$ equalizes the parallel arrows in
+the above diagram, and thus $g = f \circ s$ for a unique $f : B \to E$.
+By composing with each of the coproduct inclusions $A_i \rightarrowtail
+\coprod A_i$, we get the identity $f \circ s_i = f_i$.
+
+\textbf{Lemma:} The Grothendieck topology on $\text{Def}(M)$ is
+subcanonical.
+
+PROOF TK

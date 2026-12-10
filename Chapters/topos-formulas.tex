@@ -1,0 +1,91 @@
+\subsection{Interpretations in topoi}
+
+For a first order language $L$ as in the previous section, we extend in this
+section the notion of an interpretation to an arbitrary topos $\E$. We still use
+the same set theoretic notation in order to describe the appropriate objects,
+however no longer have access to such a notation.
+
+For each sort $X$ of $L$, we now have an object $X^M$ of $\E$. For each
+relation symbol $R \subseteq X_1 \times \dots \times X_n$, we now have
+a subobject $R^M \subseteq X_1^M \times \dots \times X_n^M$. For each
+arrow $f : X_1 \times \dots \times X_n \to Y$, we now have an arrow
+$f^M : X_1^M \times \dots \times X_n^M \to Y^M$, and for each constant
+$c : 1 \to M$, we have a new constant $c^M : 1 \to X^M$.
+
+We can define a term $t$ with free variables $x_1, \ldots, x_n$ of sorts
+$X_1, \ldots, X_n$ respectively, as a morphism $t^M : X_1^M \times \dots
+\times X_n^M \to Y^M$
+
+This term is defined through induction as shown in the previous section
+of the book 10.1.
+
+Formulas are treated as subobjects $\{(x_1, \ldots, x_n) \mid \phi\}^M
+\subseteq X_1^M \times \ldots \times X_n^M$ also defined via induction.
+
+If the formula $\phi$ is defined as an equality of terms $t = t'$, then
+the subobject described above is the following equalizer:
+
+\begin{equation}
+  \begin{tikzcd}
+    \{(x_1, \dots, x_n) \mid t = t'\}^M \arrow[r]
+    & X_1^{(M)} \times \dots \times X_n^{(M)}
+    \arrow[r, yshift=-2pt, "t'^M"']
+    \arrow[r, yshift=2pt, "t^M"]
+    & Y^{(M)}
+  \end{tikzcd}
+\end{equation}
+
+If $\phi$ is a relation symbol $R(t_1, \ldots, t_k)$ for terms $t_i$ of
+sort $Y_i$, then the subobject is defined as the below pullback:
+ 
+\begin{equation}
+  \begin{tikzcd}
+    \{(x_1, \dots, x_n) \mid R(t_1, \dots, t_k)\}^M
+    \arrow[r] \arrow[d, hook]
+    & R^{(M)} \arrow[d, hook] \\
+    X_1^{(M)} \times \dots \times X_n^{(M)}
+    \arrow[r, "\langle t_1^M{,} \dots{,} t_k^M \rangle"']
+    & Y_1^{(M)} \times \dots \times Y_k^{(M)}
+  \end{tikzcd}
+\end{equation}
+
+The subobjects of form $\{(x_1, \ldots, x_n) \mid \phi \and \psi\}$ are
+treated as and and of the subobjects $\{(x_1, \ldots, x_n) \mid \phi\}$ and
+$\{(x_1, \ldots, x_n) \mid \psi\}$. Similarly for or.
+
+For $\forall$ and $\exists$, we have
+\[
+  (x_1, \ldots, x_n) \mid \forall x \in X \phi(x_1, \ldots, x_n, x) \}^M \\
+  = \forall_{\pi}(\{(x_1, \ldots, x_n, x) \mid \phi (x_1, \ldots, x_n, x) \}^M)
+\]
+
+Where $\pi$ projects OUT the last variable. The case is similar for
+the existential.
+
+Homomorphisms between languages are defined in the same way as $\Set$,
+componentwise, with diagrams identical to the ones in the previous
+section, simply played again in $\E$. This gives rise to a category
+$\text{Mod}(T, \E)$ of all $T$-models in $\E$.
+
+If we have a left exact function $F : \E \to \cc{F}$, then we have a
+way to transport $T$-models in $\E$ to $T$-models in $\cc{F}$. On
+sorts, this is simply $X^{F(M)} = F(X^M)$, for relations this is applying
+$F$ to $R^M$ in the sense of $R^{F(M)} = F(R^M)$, for functions, we have
+a unique arrow in $\cc{F}$ such that we have the below commutative
+square:
+
+\begin{center}
+  \begin{tikzcd}[column sep=huge]
+    F(X_1^{(M)} \times \dots \times X_n^{(M)})
+    \arrow[r, "F(f^{(M)})"] \arrow[d, equals, "\wr"']
+    & F(Y^{(M)}) \arrow[dd, equals] \\
+    F(X_1^{(M)}) \times \dots \times F(X_n^{(M)}) \arrow[d, equals]
+    & \\
+    X_1^{F(M)} \times \dots \times X_n^{F(M)}
+    \arrow[r, "f^{(F(M))}"']
+    & Y^{F(M)}
+  \end{tikzcd}
+\end{center}
+
+And for a constant $c^M : 1 \to X^M$, we have the composition $1 \simeq
+F(1) \to F(X^M) = X^F(M)$.

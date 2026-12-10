@@ -1,0 +1,43 @@
+\subsection{Classifying Topos of a Geometric Theory}
+
+Let $T$ be a theory of a language $L$. In this section, we construct
+a topos $\cc{B}(T)$, defined as $\text{Sh}(\mathbf{B}(T), J(T))$ with
+$J(T)$ being described in the previous section. This construction uses
+$\text{Mod}(T, \E)$ to describe the following property of this topos:
+
+\textbf{Theorem:} The topos $\cc{B}(T)$ is a classifying topos for
+models of $T$. More explicitly, we have an isomorphism:
+\[
+    \text{Hom}(\E, \cc{B}(T)) \simeq \text{Mod}(T, \E)
+\]
+This proof will instead use the equivalent fact that the isomorphism
+above gives rise to the isomorphism in:
+\[
+    \text{ConLex}(\mathbf{B}(T), \E) \simeq \text{Mod}(T, \E)
+\]
+Write $A = A_M : \mathbf{B}(T) \to \text{Def}(M) \to \E$ for the
+composite of the canonical functor from $\mathbf{B}(T) \to \text{Def}(M)$,
+as well as the forgetful functor from $\text{Def}(M) \to \E$
+This functor is left exact and continuous according to the following
+corollary:
+TK
+An object $\mathbf{B}(T)$ in the syntactic category as given by a
+formula $\phi(x)$ has $A_m([\phi,X]) = \{x \mid \phi(x)\}^M$
+
+Let $H : M \to M'$ be a homomorphism between two models $M$ and $M'$ in
+of $T$ in $\E$. By induction on the construction of the geometric
+formula $\phi(x)$ one shows that this $H : X^M \to X^{M'}$ maps
+$\{x \mid \phi(x) \}^M$ to $\{x \mid \phi(x)\}^{M'}$ as in the diagram
+TK
+Thus this assignment $M \mapsto A_M$ is a functor $\text{Mod}(T,\E) \to
+\text{ConLex}(\mathbf{B(T)}, \E)$
+
+For a model out of a functor, we associate to each sort $X_i$ of the
+language $L$ the object $X_i^{M_A} = A([x_i = x_i, X_i])$ of $\E$.
+For each relation $R \subseteq X_1 \times \dots \times X_n$ of $L$,
+we have a formula $R(x) = R(x_1, \ldots x_n)$ which gives an object
+$[R(x),X]$ in $\mathbf{B}(T)$. Set $R^{M_A} = A([R(x),X])$.
+
+For variables $x = (x_1,\ldots,x_n)$, the formula $x_1 = x_1 \land \ldots
+\land x_n = x_n$ abbreviated $x = x$ ...
+

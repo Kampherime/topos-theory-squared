@@ -5,25 +5,28 @@ a topos $\cc{B}(T)$, defined as $\text{Sh}(\mathbf{B}(T), J(T))$ with
 $J(T)$ being described in the previous section. This construction uses
 $\text{Mod}(T, \E)$ to describe the following property of this topos:
 
-\textbf{Theorem:} The topos $\cc{B}(T)$ is a classifying topos for
-models of $T$. More explicitly, we have an isomorphism:
-\[
+\begin{thm}
+  The topos $\cc{B}(T)$ is a classifying topos for
+  models of $T$. More explicitly, we have an isomorphism:
+  \[
     \text{Hom}(\E, \cc{B}(T)) \simeq \text{Mod}(T, \E)
-\]
-This proof will instead use the equivalent fact that the isomorphism
-above gives rise to the isomorphism in:
-\[
+  \]
+\end{thm}
+\begin{proof}
+  This proof will instead use the equivalent fact that the isomorphism
+  above gives rise to the isomorphism in:
+  \[
     \text{ConLex}(\mathbf{B}(T), \E) \simeq \text{Mod}(T, \E)
-\]
-Write $A = A_M : \mathbf{B}(T) \to \text{Def}(M) \to \E$ for the
-composite of the canonical functor from $\mathbf{B}(T) \to \text{Def}(M)$,
-as well as the forgetful functor from $\text{Def}(M) \to \E$
-This functor is left exact and continuous according to the following
-corollary:
-TK
-An object $\mathbf{B}(T)$ in the syntactic category as given by a
-formula $\phi(x)$ has $A_m([\phi,X]) = \{x \mid \phi(x)\}^M$
-
+  \]
+  Write $A = A_M : \mathbf{B}(T) \to \text{Def}(M) \to \E$ for the
+  composite of the canonical functor from $\mathbf{B}(T) \to \text{Def}(M)$,
+  as well as the forgetful functor from $\text{Def}(M) \to \E$
+  This functor is left exact and continuous according to the following
+  corollary:
+  TK
+  An object $\mathbf{B}(T)$ in the syntactic category as given by a
+  formula $\phi(x)$ has $A_m([\phi,X]) = \{x \mid \phi(x)\}^M$
+\end{proof}
 Let $H : M \to M'$ be a homomorphism between two models $M$ and $M'$ in
 of $T$ in $\E$. By induction on the construction of the geometric
 formula $\phi(x)$ one shows that this $H : X^M \to X^{M'}$ maps
@@ -53,7 +56,7 @@ So we have a monomorphism $R^{M_A} \rightarrowtail X_1^{M_A} \times
 \dots \times X_n^{M_A} = X^{M_A}$.
 
 If $f : \Xn \to Y$ is a function symbol in the language $L$, then the
-formula we want is written written $f(x_1,\ldots,\x_n) = y$ or simply
+formula we want is written written $f(x_1,\ldots,x_n) = y$ or simply
 $f(x) = y$. Thus, in $\synB$, we have
 \[
   [f(x) = y] : ([x_1 = x_1, X_1] \times \dots \times [x_n = x_n, X_n] \simeq
@@ -62,15 +65,18 @@ $f(x) = y$. Thus, in $\synB$, we have
 and we define $f^{M_A}$ in $\E$ to be the image of that formula under
 $A$, i.e., $A([f(x) = y])$.
 
-\textbf{Lemma:} Let $M_A$ be the model in $\E$ associated with a conlex
-functor $A : \synB \to \E$. For any geometric formula $\phi(x_1,\ldots,x_n)$
-with free variables of respective sorts $\Xn$, we have a natural isomorphism
-\[
-  \{x \mid \phi(x) \}^{M_A} \simeq A([\phi(x)])
-\]
-of subobjects $X_1^{M_A} \times \dots \times X_n^{M_A}$.
-
-PROOF TK
+\begin{lem}
+  Let $M_A$ be the model in $\E$ associated with a conlex
+  functor $A : \synB \to \E$. For any geometric formula $\phi(x_1,\ldots,x_n)$
+  with free variables of respective sorts $\Xn$, we have a natural isomorphism
+  \[
+    \{x \mid \phi(x) \}^{M_A} \simeq A([\phi(x)])
+  \]
+  of subobjects $X_1^{M_A} \times \dots \times X_n^{M_A}$.
+\end{lem}
+\begin{proof}
+  PROOF TK
+\end{proof}
 
 $\textbf{Lemma}$ For any geometric theory $T$ and any conlex functor
 $A : \synB \to \E$ the associated interpretation $M_A$ of $L$ in $\E$
@@ -123,5 +129,3 @@ case that $M = M_A$ to obtain
 \[
   A([\phi(x) \land \psi(x), X]) \simeq \{ x \mid \phi(x) \land \psi(x) \}^{M_A}
 \]
-
-

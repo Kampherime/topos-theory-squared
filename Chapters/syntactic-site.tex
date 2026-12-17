@@ -1,0 +1,124 @@
+\subsection{Syntactic Sites}
+
+In this section we create a category $\synB$ analagous to $\defM$ in
+the previous section.
+
+Objects of $\synB$ are given by sorts $\Xn$, and an equivalence class
+of formulas denoted $[\phi(x_1,\ldots,x_n)]$, where $x_1,\ldots,x_n$ are
+among their respective sort $\Xn$. Two objects are defined to be the
+same when they are equal in every model $M$ in every topos $\E$. That
+is to say we have the following equality of subobjects for every $M$
+and $\E$:
+\[
+  \{ x \mid \phi (x) \}^M = \{ x' \mid \phi' (x') \}^M
+\]
+We write this object as $[\phi, X]$.
+
+For arrows, we define them in an analogous way to $\defM$. Assume we
+have two objects $[\phi, X]$ and $[\psi, Y]$. An arrow is once again
+an equivalence class $[\sigma, X, Y]$ where in every model $M$ and any
+topos $\E$ we have
+\[
+  \{ (x,y) \mid \sigma (x,y) \}^M \subseteq X^M \times Y^M
+\]
+This represents an arrow $[ \sigma , X , Y] : [ \phi , X ] \to [ \psi , Y ]$
+when the subobject above is a graph of $\{ x \mid \phi(x)\}^M \to
+\{y \mid \psi (y) \}^M$
+
+The identity arrow is given by:
+\[
+  \rho (x, x') = ( \psi (x) \and \psi (x') \and x_1 = x_1' \and \dots \and x_n = x_n')
+\]
+For composition, consider two arrows: $[ \sigma , X , Y] : [ \phi , X ] \to [ \psi , Y ]$
+and $[ \tau , Y , Z ] : [ \psi , Y ] \to [ \chi , Z ]$.
+The composite is defined to be the following formula:
+\[
+  \exists y (\sigma (x, y) \and \tau (y, z)
+\]
+This composition is evidently associative, so we have $\synB$ is a well
+defined category.
+
+There is a forgetful functor $F_M : \synB \to \defM$ defined on objects
+by $F_M([\phi, X])  \{x \mid \phi(x)\}^M \subseteq X^M$. For arrows,
+$[\sigma, X, Y]$ defines the graph $\{ (x,y) \mid \sigma(x,y) \}^M$,
+and we take the image of $[\sigma, X, Y]$ under $F$ to be this object.
+
+\textbf{Lemma:} The syntactic category $\synB$ has all finite limits
+and the forgetful functor $F_M$ as above is left exact for every model
+$M$ of $T$ in any topos $\E$.
+
+\textbf{Proof}
+The proof for this lemma largely follows from the argument in the
+previous section about definable objects. The terminal object of $\synB$
+is given by the formula $\top$, since $\{ \cdot \mid \top \}^M$ is the
+terminal object $1$ in $\E$ for any model $M$ of $T$ in $\E$. It follows
+straightforwardly that this is the terminal object of $\synB$.
+
+For pullbacks, given arrows $[\sigma, X, Z] : [\phi, X] \to [\chi , Z]$
+and $[\tau , Y, Z] : [\psi , Y] \to [\chi , Z]$, their pullback is
+the object $\phi(x) \and \psi(y) \and \exists z (\sigma (x, z) \and \tau (y, z))$.
+
+Given the description of limits in $\synB$ and the limit descriptions
+in $\defM$, we have that $F_M$ preserves finite limits.
+
+A cover for an object in $\synB$ is a finite family $\{ s_i : A_i \to B \}_{i=1}^n$
+which is covering when $F_M$ sends this family to a cover in $\defM$.
+This is equivalently saying that composing $F_M$ and the forgetful
+functor from $\defM \to \E$ sends objects to finite epimorphic families.
+
+From these definitions, we can derive the following lemmas:
+
+\textbf{Lemma:} For any model $M$ of $T$ in a topos $\E$, $F_M$ preserves
+covers.
+
+\textbf{Corollary:} The composite functor $\synB \to \defM \to \E$ is
+left exact and continuous
+
+\textbf{Lemma:} The Grothendieck topology on $\synB$ described above is
+subcanonical.
+
+\textbf{Proof: } Consider any covering family in $\synB$ such as the
+following:
+\begin{center}
+  \begin{tikzcd}[column sep=small]
+    {[\sigma_i; X^i, Y] \colon [\phi_i, X^i]} \arrow[r] & {[\psi, Y],}
+  \end{tikzcd}
+\end{center}
+For any family of arrows:
+\begin{center}
+  \begin{tikzcd}[column sep=small]
+    {[\tau_i; X^i, Z] \colon [\phi_i, X^i]} \arrow[r] & {[\chi, Z],}
+  \end{tikzcd}
+  \quad i = 1, \dots, n
+\end{center}
+which match in the sense of the following diagram:
+\begin{center}
+   \begin{tikzcd}[column sep=large, row sep=large]
+    {[\phi_i, X^i] \times_{[\chi, Z]} [\phi_j, X^j]} \arrow[r] \arrow[d]
+      & {[\phi_j, X^j]} \arrow[d, "{[\tau_j; X^j, Z]}"] \\
+    {[\phi_i, X^i]} \arrow[r, "{[\tau_i; X^i, Z]}"']
+      & {[\chi, Z]}
+  \end{tikzcd}
+\end{center}
+we need to show that there exists an arrow $[\rho, Y, Z] : [\phi, Y] \to
+[\chi, Z]$ such that $[\rho] \circ [\sigma_i] = [\tau_i]$. Consider
+a model $M$ of $T$ in a topos $\E$. The functor $F_M$ sends the covering
+family of $\sigma_i$'s to a covering family:
+\[
+  s_i : \{ x \mid \phi_i(x^i) \}^M \to \{y \mid \psi (y) \}^M
+  \quad (i = 1, \ldots, n)
+\]
+This functor also sends the matching family of $\tau_i$'s to a matching
+family
+\[
+  t_i : \{x^i \mid \phi_i (x^i) \}^M \to \{ z \mid \chi (z) \}^M
+\]
+Thus we have a unique arrow
+\[
+  \mu : \{ y \mid \phi(y) \}^M \to \{ z \mid \chi (z) \}^M
+\]
+such that $\mu \circ s_i = t_i$. If we let $\rho(y,z)$ be this $\mu$,
+we have that $[\rho, Y, Z] : [\psi, Y] \to [\chi, Z]$ is the desired
+arrow.
+
+

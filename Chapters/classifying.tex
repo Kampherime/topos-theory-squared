@@ -34,10 +34,94 @@ Thus this assignment $M \mapsto A_M$ is a functor $\text{Mod}(T,\E) \to
 
 For a model out of a functor, we associate to each sort $X_i$ of the
 language $L$ the object $X_i^{M_A} = A([x_i = x_i, X_i])$ of $\E$.
+
 For each relation $R \subseteq X_1 \times \dots \times X_n$ of $L$,
 we have a formula $R(x) = R(x_1, \ldots x_n)$ which gives an object
 $[R(x),X]$ in $\mathbf{B}(T)$. Set $R^{M_A} = A([R(x),X])$.
 
+
 For variables $x = (x_1,\ldots,x_n)$, the formula $x_1 = x_1 \land \ldots
-\land x_n = x_n$ abbreviated $x = x$ ...
+\land x_n = x_n$ abbreviated $x = x$. The object $[x = x, X]$ is the
+product of various objects $[ x_1 = x_1 , X_1 ] \times \dots \times
+[ x_n = x_n , X_n]$. With $A$ being left exact we have that
+\[
+  X^{M_a} = X_1^{M_A} \times \dots \times X_n^{M_A}
+  \simeq A([x_1 = x_1 , X_1]) \times \dots \times A([x_n = x_n, X_n])
+  \simeq A([x = x, X])
+\]
+So we have a monomorphism $R^{M_A} \rightarrowtail X_1^{M_A} \times
+\dots \times X_n^{M_A} = X^{M_A}$.
+
+If $f : \Xn \to Y$ is a function symbol in the language $L$, then the
+formula we want is written written $f(x_1,\ldots,\x_n) = y$ or simply
+$f(x) = y$. Thus, in $\synB$, we have
+\[
+  [f(x) = y] : ([x_1 = x_1, X_1] \times \dots \times [x_n = x_n, X_n] \simeq
+  [x = x, X] \to [y = y, Y]
+\]
+and we define $f^{M_A}$ in $\E$ to be the image of that formula under
+$A$, i.e., $A([f(x) = y])$.
+
+\textbf{Lemma:} Let $M_A$ be the model in $\E$ associated with a conlex
+functor $A : \synB \to \E$. For any geometric formula $\phi(x_1,\ldots,x_n)$
+with free variables of respective sorts $\Xn$, we have a natural isomorphism
+\[
+  \{x \mid \phi(x) \}^{M_A} \simeq A([\phi(x)])
+\]
+of subobjects $X_1^{M_A} \times \dots \times X_n^{M_A}$.
+
+PROOF TK
+
+$\textbf{Lemma}$ For any geometric theory $T$ and any conlex functor
+$A : \synB \to \E$ the associated interpretation $M_A$ of $L$ in $\E$
+is a model of $T$.
+
+\textbf{Proof:} We proceed by induction on the geometric formula
+$\phi$.
+
+Since $A$ preserves products, we have the following:
+\[
+  A([x = x, X]) \simeq A([x_1 = x_1, X_1]) \times \dots \times A([ x_n = x_n, X_n]) \simeq X_1^{M_A} \times \dots \times X_n^{M_A}
+\]
+If $t(x)$ is a term with parameters of sorts $X_n$ then for any model
+$M$ of $T$ in a topos $\E$, the graph of $t^{M} : X_1^M \times \dots \times X_n^M
+\to Y^M$ is defined by $t(x) = y$ as defined previously. This defines
+a formula $[t(x) = y]$ in $\synB$. One can prove the equality of arrows:
+\[
+  A([t(x) = y] = t^{M_A} : X_1^{M_A} \times \dots \times X_n^{M_A} \to Y^{M_A}
+\]
+
+Next consider the case that $t$ is an atomic formula of the form
+$R(t_1(x),\ldots,t_m(x))$ for terms $t_1,\ldots,t_m$ and a relation $R$.
+Recall that $R$ is defined as a pullback. We readily have that
+GRAPH TK
+is a pullback in $\synB$. Since $A$ is a conlex functor, this is sent
+to a pullback in $\E$
+TK
+
+Suppose the lemma holds for $\phi(x)$ and $\psi(x)$. WTS that it holds
+for the conjunction $\phi(x) \land \psi(x)$. For any model $M$ in $\F$,
+the definition of conjunction gives a pullback of form
+
+TK
+
+We then have that
+
+TK
+
+is a pullback in $\synB$, and since $A$ is a conlex functor, we have
+that
+
+TK
+
+is a pullback in $\E$.
+
+By the induction hypothesis, we have that there are isomorphisms
+between $A([\phi(x) , X ]) \simeq \{x \mid \phi(x) \}^{M_A}$ and
+similarly for $\psi$. We compare the pullback above with the special
+case that $M = M_A$ to obtain
+\[
+  A([\phi(x) \land \psi(x), X]) \simeq \{ x \mid \phi(x) \land \psi(x) \}^{M_A}
+\]
+
 
